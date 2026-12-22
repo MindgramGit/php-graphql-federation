@@ -4,6 +4,7 @@ Shows how to build GraphQL schema from shorthand, wire up some resolvers, and ad
 
 ### Run locally
 ```
+composer install
 php -S localhost:8080 ./graphql.php
 ```
 

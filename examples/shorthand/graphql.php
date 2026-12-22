@@ -4,15 +4,20 @@
 // php -S localhost:8080 ./graphql.php &
 // curl http://localhost:8080 -d '{"query": "query { echo(message: \"Hello World\") }" }'
 // curl http://localhost:8080 -d '{"query": "mutation { sum(x: 2, y: 2) }" }'
-require_once __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/vendor/autoload.php';
 
 use GraphQL\GraphQL;
 use GraphQL\Utils\BuildSchema;
 
 try {
-    $originalSchema = BuildSchema::build(file_get_contents(__DIR__ . '/schema.graphqls'));
+    $originalSchema = BuildSchema::build(
+        file_get_contents(__DIR__ . '/schema.graphqls'),
+        null,
+        // The local example uses @key before extendSchema adds the federation directives.
+        ['assumeValidSDL' => true]
+    );
 
-    $federation = new \PascalDeVink\GraphQLFederation\Federation();
+    $federation = new \Mindgram\GraphQLFederation\Federation();
     $schema = $federation->extendSchema($originalSchema);
 
     $rootValue = include __DIR__ . '/rootvalue.php';

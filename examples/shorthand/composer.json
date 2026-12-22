@@ -1,8 +1,11 @@
 {
     "name": "pascaldevink/webonyx-implementation",
+    "repositories": [
+        {"type": "path", "url": "../.."}
+    ],
     "require": {
-        "webonyx/graphql-php": "^0.13.8",
-        "pascaldevink/graphql-federation": "^0.1.0"
+        "webonyx/graphql-php": "^15.32.3",
+        "mindgram/graphql-federation": "@dev"
     },
     "autoload": {
         "psr-4": {
